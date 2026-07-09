@@ -1,0 +1,34 @@
+[package]
+name = "uuid-cracker"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "uuid_cracker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "uuid-cracker"
+path = "src/main.rs"
+
+[features]
+default = []
+metal-gpu = ["dep:metal"]
+
+[dependencies]
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+clap = { version = "4", features = ["derive"] }
+ctrlc = "3"
+md-5 = "0.10"
+metal = { version = "0.29", optional = true }
+num_cpus = "1"
+rand = "0.8"
+rayon = "1"
+sha2 = "0.10"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+panic = "abort"
